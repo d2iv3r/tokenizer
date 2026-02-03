@@ -1,0 +1,186 @@
+# FTT42 User Guide
+
+## Introduction
+
+FTT42 is an educational ERC-20 token with two versions:
+- **FTT42:** Simple token for transfers
+- **FTT42MultiSig:** Advanced version with multisignature wallet
+
+**Note:** For educational purposes only. Has NO real monetary value.
+
+---
+
+## Getting Started with Remix
+
+### What You Need
+
+- Web browser
+- [Remix IDE](https://remix.ethereum.org) (no installation required)
+
+### Quick Setup
+
+1. Open [remix.ethereum.org](https://remix.ethereum.org)
+2. Create new file: `FTT42.sol` or `FTT42MultiSig.sol`
+3. Copy contract code from `/code` folder
+4. Click "Compile" tab
+5. Select compiler version 0.8.0 or higher
+6. Click "Compile"
+
+---
+
+## Deploying the Contract
+
+### Using Remix Virtual Machine (No Gas Required)
+
+1. Click "Deploy & Run" tab
+2. Select "Environment": **Remix VM (Shanghai)**
+3. Click "Deploy"
+4. Contract appears under "Deployed Contracts"
+
+### Optional: Deploy to Real Testnet
+
+1. Select "Environment": **Injected Provider - MetaMask**
+2. Connect MetaMask
+3. Get free testnet ETH from a faucet
+4. Click "Deploy"
+5. Confirm in MetaMask
+
+---
+
+## Using FTT42 Token in Remix
+
+### Check Balance
+
+1. Expand deployed contract
+2. Find `balanceOf` function
+3. Enter an address
+4. Click "call"
+
+### Send Tokens
+
+1. Find `transfer` function
+2. Enter:
+   - `to`: Recipient address
+   - `amount`: Amount in wei (e.g., `1000000000000000000` = 1 FTT)
+3. Click "transact"
+
+### Approve Spending
+
+1. Find `approve` function
+2. Enter spender address and amount
+3. Click "transact"
+
+---
+
+## Using FTT42 MultiSig in Remix
+
+### Understanding MultiSig
+
+**MultiSig** requires multiple approvals before sending tokens.
+
+**Example:** 2-of-3 MultiSig = 3 owners, 2 must approve each transaction
+
+### Workflow
+
+```
+1. Owner A proposes → Gets txId #0
+2. Owner B approves txId #0
+3. Owner C approves txId #0 → Threshold met
+4. Any owner executes → Tokens sent
+```
+
+### Step 1: Propose Transaction
+
+1. Find `proposeTransaction` function
+2. Enter:
+   - `_to`: Recipient address
+   - `_amount`: Amount in wei (e.g., `100000000000000000000` = 100 FTT)
+3. Click "transact"
+4. Check logs for transaction ID
+
+### Step 2: Approve Transaction
+
+1. **Switch account** in Remix (top-right dropdown)
+2. Find `approveTransaction` function
+3. Enter `_txId` (e.g., 0)
+4. Click "transact"
+5. Repeat with other owners until threshold met
+
+### Step 3: Execute Transaction
+
+1. Check if approved: use `isApproved(txId)`
+2. Find `executeTransaction` function
+3. Enter `_txId`
+4. Click "transact"
+5. Tokens are sent!
+
+### Additional Operations
+
+**Revoke Approval:**
+- Use `revokeApprovedTransaction` with txId
+
+**Cancel Transaction:**
+- Use `cancelTransaction` with txId
+
+**View Details:**
+- `getTransaction(txId)` - Transaction details
+- `getApprovalCount(txId)` - Current approvals
+- `approvalsRequired()` - Needed approvals
+
+---
+
+## Token Amounts Reference
+
+FTT42 uses 18 decimals:
+
+| Human-Readable | Wei (for Remix) |
+|----------------|-----------------|
+| 1 FTT | 1000000000000000000 |
+| 10 FTT | 10000000000000000000 |
+| 100 FTT | 100000000000000000000 |
+| 1337 FTT | 1337000000000000000000 |
+
+**Formula:** Amount × 10^18
+
+---
+
+## Resources
+
+- **Remix IDE:** [remix.ethereum.org](https://remix.ethereum.org)
+- **Solidity Docs:** [docs.soliditylang.org](https://docs.soliditylang.org)
+- **OpenZeppelin:** [docs.openzeppelin.com](https://docs.openzeppelin.com)
+
+---
+
+## Quick Reference
+
+**FTT42 Token:**
+- Symbol: FTT
+- Decimals: 18
+- Total Supply: 1,337 FTT
+- Standard: ERC-20
+
+**Key Functions:**
+- `balanceOf(address)` - Check balance
+- `transfer(to, amount)` - Send tokens
+- `approve(spender, amount)` - Approve spending
+- `transferFrom(from, to, amount)` - Transfer on behalf
+
+**MultiSig Functions:**
+- `proposeTransaction(to, amount)` - Create proposal
+- `approveTransaction(txId)` - Approve proposal
+- `revokeApprovedTransaction(txId)` - Revoke approval
+- `executeTransaction(txId)` - Execute when approved
+- `cancelTransaction(txId)` - Cancel pending transaction
+- `getTransaction(txId)` - View transaction details
+- `getTransactions(startIndex, count)` - View multiple transactions
+- `getTransactionsCount()` - Total number of transactions
+- `getApprovalCount(txId)` - Current approval count
+- `isApproved(txId)` - Check if transaction has enough approvals
+- `getOwners()` - List all owners
+- `approvalsRequired()` - Minimum approvals needed
+- `isOwner(address)` - Check if address is owner
+
+---
+
+**Educational token for learning Solidity and ERC-20 development!**
