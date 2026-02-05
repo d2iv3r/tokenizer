@@ -67,7 +67,7 @@ Visit [remix.ethereum.org](https://remix.ethereum.org)
 
 ## Deployed Contracts (Sepolia Testnet)
 
-✅ **Verified on Etherscan**
+**Verified on Etherscan**
 
 | Contract | Address | Status |
 |----------|---------|--------|
@@ -75,7 +75,6 @@ Visit [remix.ethereum.org](https://remix.ethereum.org)
 | [FTT42MultiSig](https://sepolia.etherscan.io/token/0xb8d00e75df890c09c54cf43e5de00185f8a2d7e8) | `0xb8D00E75dF890c09c54cf43e5De00185f8a2d7e8` | Verified ✓ |
 
 ---
-0xb8d00e75df890c09c54cf43e5de00185f8a2d7e8
 
 ## Resources
 

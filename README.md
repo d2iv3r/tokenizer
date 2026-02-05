@@ -33,13 +33,12 @@ FTT42 demonstrates secure token development using Solidity and OpenZeppelin libr
 ## Documentation
 
 - **[User Guide](documentation/user-guide.md)** - How to use FTT42
-- **[Developer Guide](developer-guide.md)** - Development and customization
 - **[Whitepaper](documentation/whitepaper.md)** - Technical details
 - **[Deployment Guide](deployment/deployment-guide.md)** - Deployment instructions
 
 ## Verified Contracts
 
-✅ **Sepolia Testnet:**
+**Sepolia Testnet:**
 - [FTT42](https://sepolia.etherscan.io/token/0x77b2479b7776740018366fd07d7a8cd25483d7bf) - `0x77B2479b7776740018366Fd07d7a8Cd25483D7bf`
 - [FTT42MultiSig](https://sepolia.etherscan.io/token/0xb8d00e75df890c09c54cf43e5de00185f8a2d7e8) - `0xb8D00E75dF890c09c54cf43e5De00185f8a2d7e8`
 
@@ -135,9 +134,9 @@ tokenizer/
 ├── documentation/
 │   ├── user-guide.md       # Usage instructions
 │   ├── whitepaper.md       # Technical details
-│   └── README.md           # Documentation index
 └── deployment/
-    └── deployment-guige.md # Deployment guide
+│   └── deployment-guige.md # Deployment guide
+├── README.md               # Documentation index
 ```
 
 ---

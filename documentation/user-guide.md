@@ -34,101 +34,6 @@ For detailed deployment instructions, see the **[Deployment Guide](../deployment
 
 ---
 
-## Using FTT42 on Etherscan
-
-### Accessing Contract on Etherscan
-
-**Verified Contracts:**
-- [FTT42](https://sepolia.etherscan.io/token/0x77b2479b7776740018366fd07d7a8cd25483d7bf)
-- [FTT42MultiSig](https://sepolia.etherscan.io/token/0xb8d00e75df890c09c54cf43e5de00185f8a2d7e8)
-
-1. Visit one of the verified contract links above
-2. Click **"Contract"** tab
-3. Click **"Write Contract"** (for sending transactions) or **"Read Contract"** (for viewing data)
-4. Connect your MetaMask wallet (click "Connect to Web3")
-
-### Read Functions (No Gas Required)
-
-**Check Token Balance:**
-1. Click **"Read Contract"** tab
-2. Find `balanceOf` function
-3. Enter wallet address
-4. Click "Query"
-5. Result shows balance in wei (divide by 10^18 for FTT amount)
-
-**Check Total Supply:**
-1. Find `totalSupply` function
-2. Click "Query"
-3. Shows 1337000000000000000000 (= 1,337 FTT)
-
-**Check Owner Status (MultiSig):**
-1. Find `isOwner` function
-2. Enter address to check
-3. Click "Query"
-4. Returns `true` or `false`
-
-### Write Functions (Requires Gas)
-
-**Transfer Tokens:**
-1. Click **"Write Contract"** tab
-2. Connect MetaMask (click "Connect to Web3")
-3. Find `transfer` function
-4. Enter:
-   - `to (address)`: Recipient address
-   - `amount (uint256)`: Amount in wei (e.g., `1000000000000000000` = 1 FTT)
-5. Click "Write"
-6. Confirm transaction in MetaMask
-7. Wait for confirmation
-
-**Approve Spending:**
-1. Find `approve` function
-2. Enter:
-   - `spender (address)`: Address allowed to spend
-   - `amount (uint256)`: Maximum amount in wei
-3. Click "Write"
-4. Confirm in MetaMask
-
-### Using MultiSig on Etherscan
-
-**Propose Transaction:**
-1. Connect wallet (must be an owner)
-2. Find `proposeTransaction` function
-3. Enter:
-   - `_to (address)`: Recipient address
-   - `_amount (uint256)`: Amount in wei
-4. Click "Write"
-5. Confirm in MetaMask
-6. After confirmation, check logs for transaction ID
-
-**Approve Transaction:**
-1. Switch MetaMask to another owner account
-2. Find `approveTransaction` function
-3. Enter `_txId (uint256)`: Transaction ID from proposal
-4. Click "Write"
-5. Confirm in MetaMask
-
-**Execute Transaction:**
-1. Find `executeTransaction` function
-2. Enter `_txId (uint256)`: Transaction ID
-3. Click "Write"
-4. Confirm in MetaMask
-5. Tokens will be transferred if threshold is met
-
-**Check Transaction Status:**
-1. Click **"Read Contract"** tab
-2. Find `getTransaction` function
-3. Enter transaction ID
-4. Click "Query"
-5. View: recipient, amount, approvals, executed status, cancelled status
-
-**Check Approval Count:**
-1. Find `getApprovalCount` function
-2. Enter transaction ID
-3. Click "Query"
-4. Shows current number of approvals
-
----
-
 ## Using FTT42 Token in Remix
 
 ### Check Balance
@@ -176,7 +81,7 @@ For detailed deployment instructions, see the **[Deployment Guide](../deployment
 1. Find `proposeTransaction` function
 2. Enter:
    - `_to`: Recipient address
-   - `_amount`: Amount in wei (e.g., `100000000000000000000` = 100 FTT)
+   - `_amount`: Amount in wei (e.g., `1000000000000000000000` = 100 FTT)
 3. Click "transact"
 4. Check logs for transaction ID
 
