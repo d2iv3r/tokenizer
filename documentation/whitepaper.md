@@ -19,7 +19,74 @@ FTT42 demonstrates secure token development using industry best practices. Built
 
 ---
 
-## 2. Solution
+## 2. Technical Decisions
+
+### Why Remix IDE?
+
+- **No installation** - Browser-based, works anywhere
+- **Beginner friendly** - Visual interface with built-in tools
+- **Free** - No cost, no setup required
+- **No gas fees with VM** - Test for free with Remix VM
+- **Industry standard** - Professional tool used worldwide
+
+### Why OpenZeppelin?
+
+- **Battle-tested** - Audited contracts used by thousands of projects
+- **Standards compliant** - Perfect ERC-20 implementation
+- **Security** - Industry standard for token development
+- **Modular** - Easy to extend and customize
+- **Gas optimized** - Well-optimized code
+- **Open source** - Anyone can verify
+
+### Why Solidity 0.8.20?
+
+- **Overflow protection** - Built-in, no SafeMath needed
+- **Modern features** - Latest language improvements
+- **Better errors** - Custom error handling
+- **Compatible** - Works with OpenZeppelin 5.x
+- **Industry standard** - Most widely used version
+---
+
+## 3. Design Decisions
+
+### FTT42 Token (Simple)
+
+**Fixed Supply**
+- 1,337 tokens minted once at deployment
+- No inflation risk
+- Symbolic number (1337 = "LEET")
+
+**No Admin Functions**
+- Pure decentralization
+- No minting, burning, or pausing
+- Cannot be controlled after deployment
+
+**Minimal Complexity**
+- Core ERC-20 only
+- Easier to audit and understand
+- Less attack surface
+
+### FTT42 MultiSig (Advanced)
+
+**Flexible Ownership**
+- 1-20 owners supported
+- Configurable approval threshold
+- Set at deployment (immutable)
+
+**Propose-Approve-Execute Pattern**
+- Transparent transaction queue
+- Multi-approval required
+- Revocable before execution
+
+**Security Features**
+- Any owner can cancel malicious proposals
+- Balance verification before transfer
+- Complete transaction history
+- Event logging for transparency
+
+---
+
+## 4. Solution
 
 ### Two Implementations
 
@@ -52,7 +119,7 @@ FTT42 demonstrates secure token development using industry best practices. Built
 
 ---
 
-## 3. Token Economics
+## 5. Token Economics
 
 ### Supply
 - **Total:** 1,337 FTT (symbolic reference to school 1337)
@@ -80,7 +147,7 @@ FTT42 demonstrates secure token development using industry best practices. Built
 
 ---
 
-## 4. Technical Architecture
+## 6. Technical Architecture
 
 ### Smart Contract Design
 
@@ -120,7 +187,7 @@ FTT42 / FTT42MultiSig
 
 ---
 
-## 5. Use Cases
+## 7. Use Cases
 
 ### Learning
 - Study ERC-20 standard
@@ -138,7 +205,7 @@ FTT42 / FTT42MultiSig
 
 ---
 
-## 6. Governance
+## 8. Governance
 
 ### FTT42 Token
 - Fully decentralized
@@ -160,7 +227,7 @@ FTT42 / FTT42MultiSig
 
 ---
 
-## 7. Security
+## 9. Security
 
 **Multi-Layer Protection:**
 1. Solidity 0.8.20 (overflow protection)
@@ -177,7 +244,7 @@ FTT42 / FTT42MultiSig
 
 ---
 
-## 8. Conclusion
+## 10. Conclusion
 
 FTT42 demonstrates secure token development through:
 

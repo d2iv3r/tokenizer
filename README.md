@@ -2,7 +2,7 @@
 
 Educational ERC-20 token with simple and multisig implementations.
 
-## 📚 Overview
+## Overview
 
 FTT42 demonstrates secure token development using Solidity and OpenZeppelin libraries.
 
@@ -14,7 +14,7 @@ FTT42 demonstrates secure token development using Solidity and OpenZeppelin libr
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Requirements
 - Web browser
@@ -26,35 +26,42 @@ FTT42 demonstrates secure token development using Solidity and OpenZeppelin libr
 2. Create file: `FTT42.sol` or `FTT42MultiSig.sol`
 3. Copy code from `/code` folder
 4. Compile (Solidity 0.8.20+)
-5. Deploy to Remix VM (Shanghai)
+5. Deploy to Remix VM
 
 ---
 
-## 📖 Documentation
+## Documentation
 
 - **[User Guide](documentation/user-guide.md)** - How to use FTT42
+- **[Developer Guide](developer-guide.md)** - Development and customization
 - **[Whitepaper](documentation/whitepaper.md)** - Technical details
-- **[Deployment Guide](deployment/deployment-guige.md)** - Deployment instructions
+- **[Deployment Guide](deployment/deployment-guide.md)** - Deployment instructions
+
+## Verified Contracts
+
+✅ **Sepolia Testnet:**
+- [FTT42](https://sepolia.etherscan.io/token/0x77b2479b7776740018366fd07d7a8cd25483d7bf) - `0x77B2479b7776740018366Fd07d7a8Cd25483D7bf`
+- [FTT42MultiSig](https://sepolia.etherscan.io/token/0xb8d00e75df890c09c54cf43e5de00185f8a2d7e8) - `0xb8D00E75dF890c09c54cf43e5De00185f8a2d7e8`
 
 ---
 
-## 🔧 Features
+## Features
 
 ### FTT42 Token
-✅ Fixed supply: 1,337 FTT
-✅ No admin functions
-✅ Full ERC-20 compliance
-✅ Decentralized
+- Fixed supply: 1,337 FTT
+- No admin functions
+- Full ERC-20 compliance
+- Decentralized
 
 ### FTT42 MultiSig
-✅ Multi-owner approval system
-✅ Configurable threshold (1-20 owners)
-✅ Transaction proposals & approvals
-✅ Enhanced security
+- Multi-owner approval system
+- Configurable threshold (1-20 owners)
+- Transaction proposals & approvals
+- Enhanced security
 
 ---
 
-## 📝 Contract Details
+## Contract Details
 
 **Token Information:**
 - Symbol: FTT
@@ -69,7 +76,7 @@ FTT42 demonstrates secure token development using Solidity and OpenZeppelin libr
 
 ---
 
-## 🎯 Use Cases
+## Use Cases
 
 **Learning:**
 - Study ERC-20 standard
@@ -83,7 +90,7 @@ FTT42 demonstrates secure token development using Solidity and OpenZeppelin libr
 
 ---
 
-## 🔐 Security
+## Security
 
 - Solidity 0.8.20 (overflow protection)
 - OpenZeppelin audited libraries
@@ -93,7 +100,7 @@ FTT42 demonstrates secure token development using Solidity and OpenZeppelin libr
 
 ---
 
-## 🛠️ Key Functions
+## Key Functions
 
 ### ERC-20 Functions
 - `balanceOf(address)` - Check balance
@@ -104,14 +111,21 @@ FTT42 demonstrates secure token development using Solidity and OpenZeppelin libr
 ### MultiSig Functions
 - `proposeTransaction(to, amount)` - Create proposal
 - `approveTransaction(txId)` - Approve proposal
-- `executeTransaction(txId)` - Execute approved transaction
-- `getTransaction(txId)` - View details
-- `getApprovalCount(txId)` - Check approval count
-- `isApproved(txId)` - Check if executable
+- `revokeApprovedTransaction(txId)` - Revoke approval
+- `executeTransaction(txId)` - Execute when approved
+- `cancelTransaction(txId)` - Cancel pending transaction
+- `getTransaction(txId)` - View transaction details
+- `getTransactions(startIndex, count)` - View multiple transactions
+- `getTransactionsCount()` - Total number of transactions
+- `getApprovalCount(txId)` - Current approval count
+- `isApproved(txId)` - Check if transaction has enough approvals
+- `getOwners()` - List all owners
+- `approvalsRequired()` - Minimum approvals needed
+- `isOwner(address)` - Check if address is owner
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
 ```
 tokenizer/
@@ -128,7 +142,7 @@ tokenizer/
 
 ---
 
-## 🎓 Learning Resources
+## Learning Resources
 
 - **Solidity:** [docs.soliditylang.org](https://docs.soliditylang.org/)
 - **OpenZeppelin:** [openzeppelin.com/contracts](https://www.openzeppelin.com/contracts)
@@ -137,7 +151,7 @@ tokenizer/
 
 ---
 
-## ⚠️ Disclaimer
+## Disclaimer
 
 **EDUCATIONAL PROJECT - NO MONETARY VALUE**
 
@@ -152,7 +166,7 @@ Blockchain transactions are irreversible. Use at your own risk.
 
 ---
 
-## 📄 License
+## License
 
 MIT License - Educational purposes
 

@@ -70,7 +70,6 @@ contract FTT42MultiSig is ERC20 {
             isOwner[owner] = true;
             owners.push(owner);
         }
-        _msgSender();
         approvalsRequired = _approvalsRequired;
         _mint(address(this), 1337 * 10 ** decimals());
     }
